@@ -49,6 +49,7 @@ input[type=range]{width:100%;accent-color:#00d2d3}
 .mBtn:active{background:rgba(0,210,211,.55);border-color:#00d2d3;transform:scale(.95)}
 #mobOver{position:absolute;top:255px;left:50%;transform:translateX(-50%);width:220px;display:flex;flex-direction:column;gap:8px;z-index:9}
 #dica{margin-top:8px;font-size:13px;color:#ccc}
+#bFull{margin-top:6px;padding:7px 14px;font-size:13px;color:#111;background:#00d2d3;border-radius:8px;box-shadow:0 2px 10px rgba(0,210,211,.4)}
 @media (max-width:650px){body{zoom:0.65}}
 </style>
 </head>
@@ -102,6 +103,7 @@ input[type=range]{width:100%;accent-color:#00d2d3}
       <div id="abas"><button id="aCor" class="aba on">🎨 Cores</button><button id="aCar" class="aba">🏎️ Carro</button></div>
       <div id="gTxt">Cor: Ciano Turbo • Arraste para o lado ➔</div>
       <div id="cCor"></div>
+      <button id="bFull" class="hide">⛶ Abrir em Tela Cheia (Salvar Recordes)</button>
       <div id="cCar" class="hide"></div>
       <button id="vGar" class="bVol">Confirmar e Voltar</button>
     </div>
@@ -506,6 +508,10 @@ function draw(){
 }
 
 function loop(t){const dt=t-lastT;lastT=t;update(dt);draw();requestAnimationFrame(loop)}
+if(window.self!==window.top){
+  el("bFull").classList.remove("hide");
+  el("bFull").onclick=()=>window.open(window.location.href,"_blank");
+}
 loadData();buildGar();requestAnimationFrame(loop);
 </script>
 </body>
