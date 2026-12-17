@@ -907,12 +907,6 @@ function draw(){
       ctx.fillStyle="#ffa502";ctx.fillRect(80,yh+2,(tNitro/4000)*142,16);
       ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="left";ctx.fillText("\u26A1 NITRO",84,yh+14);
       ctx.textAlign="right";ctx.fillText(sN,219,yh+14);
-    if(tNitro>0){
-      const sN=(tNitro/1000).toFixed(1)+"s";
-      ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillRect(78,yh,146,20);
-      ctx.fillStyle="#ffa502";ctx.fillRect(80,yh+2,(tNitro/4000)*142,16);
-      ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="left";ctx.fillText("\u26A1 NITRO",84,yh+14);
-      ctx.textAlign="right";ctx.fillText(sN,219,yh+14);
       yh+=25;
     }
     if(tEsc>0){
