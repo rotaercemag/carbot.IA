@@ -49,7 +49,9 @@ input[type=range]{width:100%;accent-color:#00d2d3}
 .mBtn:active{background:rgba(0,210,211,.55);border-color:#00d2d3;transform:scale(.95)}
 #mobOver{position:absolute;top:255px;left:50%;transform:translateX(-50%);width:220px;display:flex;flex-direction:column;gap:8px;z-index:9}
 #dica{margin-top:8px;font-size:13px;color:#ccc}
-#bFull{margin-top:6px;padding:7px 14px;font-size:13px;color:#111;background:#00d2d3;border-radius:8px;box-shadow:0 2px 10px rgba(0,210,211,.4)}
+#gSave{display:flex;gap:8px;width:100%}
+.bSav{flex:1;padding:9px 0;font-size:13px;color:#111;background:#2ed573;border-radius:8px}
+.bLod{flex:1;padding:9px 0;font-size:13px;color:#111;background:#ffa502;border-radius:8px}
 @media (max-width:650px){body{zoom:0.65}}
 </style>
 </head>
@@ -83,6 +85,11 @@ input[type=range]{width:100%;accent-color:#00d2d3}
     <div id="mMain" class="col hide">
       <button id="bJogar">JOGAR</button>
       <button id="bCfg" class="bSec">⚙️ Configurações</button>
+       <button id="bGar" class="bSec">🚗 Garagem</button>
+  <div id="gSave">
+    <button id="bCop" class="bSav">📋 Copiar Save</button>
+    <button id="bCar" class="bLod">📥 Carregar Save</button>
+  </div>
       <button id="bGar" class="bSec">🚗 Garagem</button>
     </div>
     <div id="mDif" class="col hide">
@@ -508,10 +515,17 @@ function draw(){
 }
 
 function loop(t){const dt=t-lastT;lastT=t;update(dt);draw();requestAnimationFrame(loop)}
-if(window.self!==window.top){
-  el("bFull").classList.remove("hide");
-  el("bFull").onclick=()=>window.open(window.location.href,"_blank");
-}
+ el("bCar").onclick=()=>{
+    sfx(600);const ent=prompt("Cole aqui o seu código de save (ex: CB-0-0-0-0-esp-0-1):");
+    if(ent!==null){
+      if(aplicarCodigoSave(ent)){sfx(800);el("sub").innerHTML="<b>Progresso carregado com sucesso!</b>"}
+      else{sfx(220);el("sub").innerHTML="<b>Código inválido!</b> Confira se copiou tudo."}
+    }
+  };
+  loadData();buildGar();requestAnimationFrame(loop);
+  </script>
+  </body>
+  </html>
 loadData();buildGar();requestAnimationFrame(loop);
 </script>
 </body>
