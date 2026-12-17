@@ -26,6 +26,7 @@ button:hover{transform:scale(1.04)}
 #bMob{width:100%;padding:14px 0;font-size:19px;color:#111;background:#ffa502;box-shadow:0 4px 15px rgba(255,165,2,.4)}
 .bSec{width:100%;padding:9px 0;font-size:15px;color:#fff;background:#34495e;border:2px solid #576574}
 .bMis{width:100%;padding:9px 0;font-size:15px;color:#111;background:#fffa65;border:2px solid #f1c40f}
+.bSavMenu{width:100%;padding:9px 0;font-size:15px;color:#111;background:#2ed573;border:2px solid #26de81}
 .bDif{width:100%;padding:10px 0;font-size:16px;color:#111}
 #bF{background:#2ed573}#bM{background:#ffa502}#bD{background:#ff4757;color:#fff}#bE{background:#8854d0;color:#fff;box-shadow:0 3px 10px rgba(136,84,208,.45)}#bP{background:#ffffff;color:#111;box-shadow:0 3px 10px rgba(255,255,255,.35)}
 #pCfg{width:290px;background:rgba(18,24,36,.94);padding:14px;border-radius:12px;border:2px solid #00d2d3;display:flex;flex-direction:column;gap:8px}
@@ -43,6 +44,24 @@ input[type=range]{width:100%;accent-color:#00d2d3}
 .mFill{height:100%;background:#00d2d3}
 .bRes{padding:6px 10px;font-size:11px;background:#2ed573;color:#111;border-radius:6px}
 .bRes.ok{background:#576574;color:#ccc;cursor:default}
+#pCod{width:310px;background:rgba(15,20,30,.95);padding:14px;border-radius:12px;border:2px solid #00d2d3;display:flex;flex-direction:column;gap:10px;align-items:center}
+#inCod{width:100%;padding:9px;border-radius:8px;border:2px solid #576574;background:#1e272e;color:#fff;font-size:14px;text-align:center;box-sizing:border-box;outline:none}
+#inCod:focus{border-color:#00d2d3}
+#codMsg{font-size:12px;font-weight:bold;min-height:16px}
+#pSav{width:330px;background:rgba(15,20,30,.95);padding:14px;border-radius:12px;border:2px solid #2ed573;display:flex;flex-direction:column;gap:10px;align-items:center}
+#sSlots{display:flex;gap:12px;justify-content:center;width:100%}
+.slotBtn{width:76px;height:76px;border-radius:14px;font-size:30px;background:#1e272e;color:#fff;border:3px solid #576574;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slotBtn.ativo{border-color:#2ed573;background:#162b22;color:#2ed573;box-shadow:0 0 12px rgba(46,213,115,.45)}
+.slotBtn.vazio{color:#a4b0be;border-style:dashed}
+.slotBtn.delMode{border-color:#ff4757;background:#2f1519;color:#ff6b81}
+.slotSub{font-size:10px;margin-top:2px;color:#ccc}
+#sAcoes{display:flex;gap:8px;width:100%}
+.bDel{flex:1;padding:8px;font-size:12px;background:#ff4757;color:#fff}
+.bDel.on{background:#fffa65;color:#111}
+.bImp{flex:1;padding:8px;font-size:12px;background:#ffa502;color:#111}
+#saveHud{position:absolute;bottom:8px;left:8px;z-index:12;text-align:left;max-width:190px;pointer-events:auto}
+#saveWarn{font-size:10px;color:#fffa65;font-weight:bold;text-shadow:0 1px 4px #000;line-height:1.15;margin-bottom:2px}
+#saveCodBox{background:rgba(10,14,22,.88);border:1px solid #00d2d3;border-radius:5px;padding:3px 6px;font-size:10px;font-family:monospace;color:#00d2d3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 #pGar{width:406px;background:rgba(15,20,30,.93);padding:10px;border-radius:12px;border:2px solid #576574;display:flex;flex-direction:column;align-items:center;gap:6px}
 #abas{display:flex;gap:6px;width:100%}
 .aba{flex:1;padding:7px 0;font-size:13px;color:#fff;background:#2f3640;border:2px solid #576574}
@@ -69,9 +88,6 @@ input[type=range]{width:100%;accent-color:#00d2d3}
 .mBtn:active{background:rgba(0,210,211,.55);border-color:#00d2d3;transform:scale(.95)}
 #mobOver{position:absolute;top:255px;left:50%;transform:translateX(-50%);width:220px;display:flex;flex-direction:column;gap:8px;z-index:9}
 #dica{margin-top:8px;font-size:13px;color:#ccc}
-#gSave{display:flex;gap:8px;width:100%}
-.bSav{flex:1;padding:8px 0;font-size:12px;color:#111;background:#2ed573;border-radius:8px}
-.bLod{flex:1;padding:8px 0;font-size:12px;color:#111;background:#ffa502;border-radius:8px}
 @media (max-width:650px){body{zoom:0.65}}
 </style>
 </head>
@@ -100,6 +116,10 @@ input[type=range]{width:100%;accent-color:#00d2d3}
     <button id="moDif" class="bSec" style="padding:9px 0;font-size:14px">Mudar dificuldade</button>
     <button id="moIni" class="bVol" style="padding:9px 0;font-size:14px">Tela inicial</button>
   </div>
+  <div id="saveHud" class="hide">
+    <div id="saveWarn">(não compartilhar com ninguém) ⤵</div>
+    <div id="saveCodBox" title="Clique para copiar">CB4-...</div>
+  </div>
   <div id="ui">
     <div><h1 id="tit">carbot.IA</h1><p id="sub">Escolha como você vai jogar</p></div>
     <div id="mPlat" class="col">
@@ -109,12 +129,10 @@ input[type=range]{width:100%;accent-color:#00d2d3}
     <div id="mMain" class="col hide">
       <button id="bJogar">JOGAR</button>
       <button id="bMis" class="bMis">🎯 Missões</button>
-      <button id="bCfg" class="bSec">⚙️ Configurações</button>
       <button id="bGar" class="bSec">🚗 Garagem</button>
-      <div id="gSave">
-        <button id="bCop" class="bSav">📋 Copiar Save</button>
-        <button id="bCar" class="bLod">📥 Carregar Save</button>
-      </div>
+      <button id="bCod" class="bSec">🎟️ Códigos</button>
+      <button id="bSavMenu" class="bSavMenu">💾 Save Menu</button>
+      <button id="bCfg" class="bSec">⚙️ Configurações</button>
     </div>
     <div id="mDif" class="col hide">
       <button id="bF" class="bDif">FÁCIL</button>
@@ -137,11 +155,27 @@ input[type=range]{width:100%;accent-color:#00d2d3}
       <div id="mLista"></div>
       <button id="vMis" class="bVol">Voltar</button>
     </div>
+    <div id="pCod" class="hide">
+      <div style="font-size:16px;font-weight:bold;color:#00d2d3">CÓDIGOS</div>
+      <input id="inCod" type="text" placeholder="Digite o código aqui...">
+      <div id="codMsg"></div>
+      <button id="bResCod" style="width:100%;padding:9px;font-size:14px;background:#2ed573;color:#111">Resgatar</button>
+      <button id="vCod" class="bVol">Voltar</button>
+    </div>
+    <div id="pSav" class="hide">
+      <div id="sInfo" style="font-size:12px;color:#ccc">Selecione um slot ou crie (+)</div>
+      <div id="sSlots"></div>
+      <div id="sAcoes">
+        <button id="bDelSlot" class="bDel">&#128465; Excluir Save</button>
+        <button id="bImpSlot" class="bImp">&#128229; Importar Save</button>
+      </div>
+      <button id="vSav" class="bVol">Voltar</button>
+    </div>
     <div id="pGar" class="hide">
       <div id="abas">
-        <button id="aCor" class="aba on">🎨 Cores</button>
-        <button id="aCar" class="aba">🏎️ Carro</button>
-        <button id="aLoj" class="aba">🛒 Loja</button>
+        <button id="aCor" class="aba on">&#127912; Cores</button>
+        <button id="aCar" class="aba">&#127950; Carro</button>
+        <button id="aLoj" class="aba">&#128722; Loja</button>
       </div>
       <div id="subCamadas">
         <button id="cm1" class="cam on">1ª Primária</button>
@@ -163,6 +197,7 @@ const cv=el("cv"),ctx=cv.getContext("2d");
 let gfx=true,bstOn=true,vol=0.6,inGar=false,st="ini",isMob=false,pts=0,moedas=0,rec={facil:0,medio:0,dificil:0,extremo:0,prog:0},nNome="medio",off=0,lastT=performance.now(),accT=0,pulso=0,tNitro=0,tEsc=0,rgbH=0;
 let ownedMods=["esp","f1","mus","sup","pic"];
 let ownedCols=[];
+let usedCodes=[];
 const temas=["sol","chuva","trovoada","neve","porsol"];
 const temaNomes={sol:"Tema: ENSOLARADO",chuva:"Tema: CHUVOSO",trovoada:"Tema: TROVOADA",neve:"Tema: NEVE",porsol:"Tema: P\u00D4R DO SOL"};
 let tema="sol",flashT=0,gotas=[],flocos=[];
@@ -221,7 +256,7 @@ setInterval(()=>{if(!el("pMis").classList.contains("hide"))renderMissoes()},1000
 
 const mods=[
   {id:"esp",n:"1. Esportivo Turbo",pr:0,ad:true},
-  {id:"f1",n:"2. Fórmula 1",pr:0,ad:true},
+  {id:"f1",n:"2. F\u00F3rmula 1",pr:0,ad:true},
   {id:"mus",n:"3. Muscle V8",pr:0,ad:true},
   {id:"sup",n:"4. Supercarro GT",pr:0,ad:true},
   {id:"pic",n:"5. Picape 4x4",pr:0,ad:false},
@@ -230,10 +265,10 @@ const mods=[
   {id:"hot",n:"8. Hot Rod Chama",pr:60,ad:true},
   {id:"evo",n:"9. Hipercarro Evo",pr:85,ad:true},
   {id:"bug",n:"10. Buggy Baja",pr:30,ad:true},
-  {id:"cac",n:"11. Caça Stealth",pr:50,ad:true},
+  {id:"cac",n:"11. Ca\u00E7a Stealth",pr:50,ad:true},
   {id:"mon",n:"12. Monster Truck",pr:75,ad:true},
-  {id:"prx",n:"13. Protótipo X",pr:110,ad:true},
-  {id:"ban",n:"14. Banana Car 🍌",pr:-1,ad:true,sec:true}
+  {id:"prx",n:"13. Prot\u00F3tipo X",pr:110,ad:true},
+  {id:"ban",n:"14. Banana Car \uD83C\uDF4C",pr:-1,ad:true,sec:true}
 ];
 let mod=mods[0];
 const cores=[
@@ -260,7 +295,6 @@ const coresLoja=[
 let cor=cores[0][1],cor2=cores[2][1],cor3=cores[7][0],camCor=1,drag=false;
 const car={x:200,y:425,cor:cor.p,lat:4.5,vis:true,ang:0,vx:0,vy:0,spin:0};
 let floatTxts=[];
-
 function todasCores(){return cores.flat().concat(coresLoja)}
 function updMoedas(){el("moedas").innerText=moedas}
 function getCamObj(){return camCor===1?cor:(camCor===2?cor2:cor3)}
@@ -272,43 +306,74 @@ function updCamUI(){
   const nm=camCor===1?"Prim\u00E1ria":(camCor===2?"Secund\u00E1ria":"Adesivo");
   el("gTxt").innerText=nm+": "+getCamObj().n+" \u2022 Arraste \u2794";
 }
-
-const SAVE_KEY="carbot_save_v8";
-function setStore(k,v){
-  const str=JSON.stringify(v);
-  try{window.localStorage.setItem(k,str)}catch(e){}
-  try{window.sessionStorage.setItem(k,str)}catch(e){}
-  try{window.name=k+"::"+str}catch(e){}
-}
-function getStore(k){
-  try{const s=window.localStorage.getItem(k);if(s)return JSON.parse(s)}catch(e){}
-  try{const ss=window.sessionStorage.getItem(k);if(ss)return JSON.parse(ss)}catch(e){}
-  try{if(window.name&&window.name.startsWith(k+"::"))return JSON.parse(window.name.slice(k.length+2))}catch(e){}
-  return null;
-}
-function saveData(){
-  setStore(SAVE_KEY,{rec:rec,corN:cor.n,cor2N:cor2.n,cor3N:cor3.n,modId:mod.id,moedas:moedas,ownedMods:ownedMods,ownedCols:ownedCols,tema:tema,misData:misData});
-}
-function loadData(){
-  const d=getStore(SAVE_KEY)||getStore("carbot_save_v7");
-  if(d){
-    if(d.rec)rec={facil:d.rec.facil||0,medio:d.rec.medio||0,dificil:d.rec.dificil||0,extremo:d.rec.extremo||0,prog:d.rec.prog||0};
-    if(typeof d.moedas==="number")moedas=d.moedas;
-    if(Array.isArray(d.ownedMods))ownedMods=[...new Set(["esp","f1","mus","sup","pic",...d.ownedMods])];
-    if(Array.isArray(d.ownedCols))ownedCols=d.ownedCols;
-    if(d.corN){const ach=todasCores().find(c=>c.n===d.corN);if(ach){cor=ach;car.cor=ach.p}}
-    if(d.cor2N){const ach2=todasCores().find(c=>c.n===d.cor2N);if(ach2)cor2=ach2}
-    if(d.cor3N){const ach3=todasCores().find(c=>c.n===d.cor3N);if(ach3)cor3=ach3}
-    if(d.modId){const mAch=mods.find(m=>m.id===d.modId);if(mAch)mod=mAch}
-    if(d.tema&&temas.includes(d.tema))tema=d.tema;
-    if(d.misData)misData=d.misData;
-  }
+const SLOTS_KEY="carbot_slots_v1";
+let slotAtivo=0,slots=[null,null,null],delMode=false;
+function setStore(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s)}catch(e){}try{sessionStorage.setItem(k,s)}catch(e){}try{window.name=k+"::"+s}catch(e){}}
+function getStore(k){try{const s=localStorage.getItem(k);if(s)return JSON.parse(s)}catch(e){}try{const ss=sessionStorage.getItem(k);if(ss)return JSON.parse(ss)}catch(e){}try{if(window.name&&window.name.startsWith(k+"::"))return JSON.parse(window.name.slice(k.length+2))}catch(e){}return null}
+function snapAtual(){return{rec:rec,corN:cor.n,cor2N:cor2.n,cor3N:cor3.n,modId:mod.id,moedas:moedas,ownedMods:ownedMods,ownedCols:ownedCols,tema:tema,misData:misData,usedCodes:usedCodes}}
+function novoSaveObj(){return{rec:{facil:0,medio:0,dificil:0,extremo:0,prog:0},corN:"Ciano Turbo",cor2N:"Vermelho Ferrari",cor3N:"Branco P\u00E9rola",modId:"esp",moedas:0,ownedMods:["esp","f1","mus","sup","pic"],ownedCols:[],tema:"sol",misData:{end:0,list:[]},usedCodes:[]}}
+function gerarCodigoSave(){return"CB4-"+btoa(JSON.stringify(snapAtual()))}
+function updSaveHud(){el("saveCodBox").innerText=gerarCodigoSave()}
+function saveData(){slots[slotAtivo]=snapAtual();setStore(SLOTS_KEY,{ativo:slotAtivo,slots:slots});updSaveHud()}
+function aplicarObjSlot(d){
+  if(!d)d=novoSaveObj();
+  rec={facil:+(d.rec&&d.rec.facil)||0,medio:+(d.rec&&d.rec.medio)||0,dificil:+(d.rec&&d.rec.dificil)||0,extremo:+(d.rec&&d.rec.extremo)||0,prog:+(d.rec&&d.rec.prog)||0};
+  moedas=typeof d.moedas==="number"?d.moedas:0;
+  ownedMods=Array.isArray(d.ownedMods)?[...new Set(["esp","f1","mus","sup","pic",...d.ownedMods])]:["esp","f1","mus","sup","pic"];
+  ownedCols=Array.isArray(d.ownedCols)?d.ownedCols:[];
+  usedCodes=Array.isArray(d.usedCodes)?d.usedCodes:[];
+  const ach=todasCores().find(c=>c.n===d.corN)||cores[0][1];cor=ach;car.cor=ach.p;
+  cor2=todasCores().find(c=>c.n===d.cor2N)||cores[2][1];
+  cor3=todasCores().find(c=>c.n===d.cor3N)||cores[7][0];
+  mod=mods.find(m=>m.id===d.modId)||mods[0];
+  tema=d.tema&&temas.includes(d.tema)?d.tema:"sol";
+  misData=d.misData||{end:0,list:[]};
   checkMissoes();
   el("bTem").innerText=temaNomes[tema];
   el("rF").innerText=rec.facil;el("rM").innerText=rec.medio;el("rD").innerText=rec.dificil;el("rE").innerText=rec.extremo;el("rP").innerText=rec.prog;
-  updMoedas();updCamUI();
+  updMoedas();updCamUI();buildGar();updSaveHud();
 }
-
+function loadData(){
+  const stg=getStore(SLOTS_KEY);
+  if(stg&&Array.isArray(stg.slots)){slots=stg.slots;slotAtivo=typeof stg.ativo==="number"?stg.ativo:0}
+  else{const old=getStore("carbot_save_v8")||getStore("carbot_save_v7");slots=[old||novoSaveObj(),null,null];slotAtivo=0}
+  if(!slots[slotAtivo])slots[slotAtivo]=novoSaveObj();
+  aplicarObjSlot(slots[slotAtivo]);saveData();
+}
+function renderSlots(){
+  const box=el("sSlots");box.innerHTML="";
+  el("bDelSlot").classList.toggle("on",delMode);
+  el("sInfo").innerText=delMode?"Clique em um slot para APAGAR (volta para +)":"Slot "+(slotAtivo+1)+" ativo \u2022 Clique em (+) para novo save";
+  for(let i=0;i<3;i++){
+    const b=document.createElement("button");const tem=!!slots[i];
+    b.className="slotBtn"+(i===slotAtivo&&!delMode?" ativo":"")+(tem?"":" vazio")+(delMode&&tem?" delMode":"");
+    b.innerHTML=(tem?(i+1):"+")+"<span class='slotSub'>"+(tem?(i===slotAtivo?"Ativo":"Usar"):"Vazio")+"</span>";
+    b.onclick=()=>{
+      if(delMode){
+        if(!tem)return;
+        sfx(260,120,0.2,"sawtooth");slots[i]=null;
+        if(i===slotAtivo){const outro=slots.findIndex(x=>x!==null);if(outro>=0)slotAtivo=outro;else{slotAtivo=0;slots[0]=novoSaveObj()}}
+        delMode=false;aplicarObjSlot(slots[slotAtivo]);saveData();renderSlots();return;
+      }
+      sfx(620);
+      if(!tem)slots[i]=novoSaveObj();
+      slotAtivo=i;aplicarObjSlot(slots[slotAtivo]);saveData();renderSlots();
+    };
+    box.appendChild(b);
+  }
+}
+el("bDelSlot").onclick=()=>{sfx(500);delMode=!delMode;renderSlots()};
+el("bImpSlot").onclick=()=>{
+  sfx(600);const ent=prompt("Cole o c\u00F3digo de save (CB4-...) para carregar no Slot "+(slotAtivo+1)+":");
+  if(!ent)return;const s=ent.trim();
+  if(!s.startsWith("CB4-")&&!s.startsWith("CB3-")){sfx(220);el("sInfo").innerText="C\u00F3digo inv\u00E1lido!";return}
+  try{const d=JSON.parse(atob(s.slice(4)));slots[slotAtivo]=d;aplicarObjSlot(d);saveData();renderSlots();sfx(820);el("sInfo").innerText="Save importado no Slot "+(slotAtivo+1)+"!"}catch(e){sfx(220);el("sInfo").innerText="Erro ao ler c\u00F3digo!"}
+};
+el("saveCodBox").onclick=()=>{
+  sfx(650);const c=gerarCodigoSave();
+  if(navigator.clipboard)navigator.clipboard.writeText(c).catch(()=>{});
+  prompt("C\u00F3digo do Slot "+(slotAtivo+1)+" (n\u00E3o compartilhe com ningu\u00E9m):",c);
+};
 function makeDrag(box){
   let dwn=false,x0=0,s0=0;
   box.onmousedown=e=>{dwn=true;drag=false;x0=e.pageX-box.offsetLeft;s0=box.scrollLeft};
@@ -318,74 +383,17 @@ function makeDrag(box){
   box.onwheel=e=>{e.preventDefault();box.scrollLeft+=e.deltaY};
 }
 makeDrag(el("cCor"));makeDrag(el("cCar"));makeDrag(el("cLoj"));
-
-function corBadgeBg(c){
-  if(c.rgb)return"linear-gradient(45deg,#ff3838,#fffa65,#32ff7e,#18dcff,#7d5fff)";
-  if(c.cam)return"linear-gradient(45deg,#1e90ff,#7d5fff,#ff4d94)";
-  return c.p;
-}
+function corBadgeBg(c){if(c.rgb)return"linear-gradient(45deg,#ff3838,#fffa65,#32ff7e,#18dcff,#7d5fff)";if(c.cam)return"linear-gradient(45deg,#1e90ff,#7d5fff,#ff4d94)";return c.p}
 function buildGar(){
-  const selObj=getCamObj();
-  el("cCor").innerHTML="";
-  cores.forEach(g=>{
-    const d=document.createElement("div");d.className="grp";
-    g.forEach(c=>{
-      const b=document.createElement("div");b.className="dot"+(c.n===selObj.n?" on":"");b.style.background=c.p;
-      b.onclick=()=>{if(drag)return;sfx(600);setCamObj(c);updCamUI();buildGar();saveData()};
-      d.appendChild(b);
-    });
-    el("cCor").appendChild(d);
-  });
+  const selObj=getCamObj();el("cCor").innerHTML="";
+  cores.forEach(g=>{const d=document.createElement("div");d.className="grp";g.forEach(c=>{const b=document.createElement("div");b.className="dot"+(c.n===selObj.n?" on":"");b.style.background=c.p;b.onclick=()=>{if(drag)return;sfx(600);setCamObj(c);updCamUI();buildGar();saveData()};d.appendChild(b)});el("cCor").appendChild(d)});
   const espDisp=coresLoja.filter(c=>ownedCols.includes(c.id));
-  if(espDisp.length){
-    const d=document.createElement("div");d.className="grp";
-    espDisp.forEach(c=>{
-      const b=document.createElement("div");b.className="dot"+(c.n===selObj.n?" on":"");
-      b.style.background=corBadgeBg(c);
-      b.onclick=()=>{if(drag)return;sfx(600);setCamObj(c);updCamUI();buildGar();saveData()};
-      d.appendChild(b);
-    });
-    el("cCor").appendChild(d);
-  }
-
+  if(espDisp.length){const d=document.createElement("div");d.className="grp";espDisp.forEach(c=>{const b=document.createElement("div");b.className="dot"+(c.n===selObj.n?" on":"");b.style.background=corBadgeBg(c);b.onclick=()=>{if(drag)return;sfx(600);setCamObj(c);updCamUI();buildGar();saveData()};d.appendChild(b)});el("cCor").appendChild(d)}
   el("cCar").innerHTML="";
-  mods.filter(m=>ownedMods.includes(m.id)).forEach(m=>{
-    const b=document.createElement("button");b.className="crd"+(m.id===mod.id?" on":"");b.innerText=m.n;
-    b.onclick=()=>{if(drag)return;sfx(600);mod=m;updCamUI();el("gTxt").innerText="Modelo: "+m.n;document.querySelectorAll(".crd").forEach(x=>x.classList.remove("on"));b.classList.add("on");saveData()};
-    el("cCar").appendChild(b);
-  });
-
+  mods.filter(m=>ownedMods.includes(m.id)).forEach(m=>{const b=document.createElement("button");b.className="crd"+(m.id===mod.id?" on":"");b.innerText=m.n;b.onclick=()=>{if(drag)return;sfx(600);mod=m;updCamUI();el("gTxt").innerText="Modelo: "+m.n;document.querySelectorAll(".crd").forEach(x=>x.classList.remove("on"));b.classList.add("on");saveData()};el("cCar").appendChild(b)});
   el("cLoj").innerHTML="";
-  coresLoja.forEach(c=>{
-    const ja=ownedCols.includes(c.id);
-    const box=document.createElement("div");box.className="itmLoj"+(ja?" buy":"");
-    const bol=document.createElement("div");bol.style.cssText="width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:"+corBadgeBg(c);
-    const nm=document.createElement("div");nm.innerText=c.n;
-    const bt=document.createElement("button");bt.className="bCmp"+(ja?" ok":"");
-    bt.innerText=ja?"Equipar":"\uD83E\uDE99 "+c.pr;
-    bt.onclick=()=>{
-      if(drag)return;
-      if(ja){sfx(600);setCamObj(c);updCamUI();saveData();return}
-      if(moedas>=c.pr){moedas-=c.pr;ownedCols.push(c.id);setCamObj(c);updMoedas();sfx(700,1200,0.2);el("gTxt").innerText="Comprou "+c.n+"!";saveData();buildGar()}
-      else{sfx(200,140,0.18,"sawtooth");el("gTxt").innerText="Precisa de "+c.pr+" moedas!"}
-    };
-    box.append(bol,nm,bt);el("cLoj").appendChild(box);
-  });
-  mods.filter(m=>m.pr>0&&!m.sec).forEach(m=>{
-    const ja=ownedMods.includes(m.id);
-    const box=document.createElement("div");box.className="itmLoj"+(ja?" buy":"");
-    const ic=document.createElement("div");ic.style.fontSize="16px";ic.innerText="\uD83C\uDFCE\uFE0F";
-    const nm=document.createElement("div");nm.innerText=m.n.replace(/^\d+\.\s*/,"");
-    const bt=document.createElement("button");bt.className="bCmp"+(ja?" ok":"");
-    bt.innerText=ja?"Equipar":"\uD83E\uDE99 "+m.pr;
-    bt.onclick=()=>{
-      if(drag)return;
-      if(ja){sfx(600);mod=m;updCamUI();el("gTxt").innerText="Carro equipado: "+m.n;saveData();return}
-      if(moedas>=m.pr){moedas-=m.pr;ownedMods.push(m.id);mod=m;updCamUI();updMoedas();sfx(700,1200,0.2);el("gTxt").innerText="Comprou "+m.n+"!";saveData();buildGar()}
-      else{sfx(200,140,0.18,"sawtooth");el("gTxt").innerText="Precisa de "+m.pr+" moedas!"}
-    };
-    box.append(ic,nm,bt);el("cLoj").appendChild(box);
-  });
+  coresLoja.forEach(c=>{const ja=ownedCols.includes(c.id),box=document.createElement("div");box.className="itmLoj"+(ja?" buy":"");const bol=document.createElement("div");bol.style.cssText="width:20px;height:20px;border-radius:50%;border:2px solid #fff;background:"+corBadgeBg(c);const nm=document.createElement("div");nm.innerText=c.n;const bt=document.createElement("button");bt.className="bCmp"+(ja?" ok":"");bt.innerText=ja?"Equipar":"\uD83E\uDE99 "+c.pr;bt.onclick=()=>{if(drag)return;if(ja){sfx(600);setCamObj(c);updCamUI();saveData();return}if(moedas>=c.pr){moedas-=c.pr;ownedCols.push(c.id);setCamObj(c);updMoedas();sfx(700,1200,0.2);el("gTxt").innerText="Comprou "+c.n+"!";saveData();buildGar()}else{sfx(200,140,0.18,"sawtooth");el("gTxt").innerText="Precisa de "+c.pr+" moedas!"}};box.append(bol,nm,bt);el("cLoj").appendChild(box)});
+  mods.filter(m=>m.pr>0&&!m.sec).forEach(m=>{const ja=ownedMods.includes(m.id),box=document.createElement("div");box.className="itmLoj"+(ja?" buy":"");const ic=document.createElement("div");ic.style.fontSize="16px";ic.innerText="\uD83C\uDFCE\uFE0F";const nm=document.createElement("div");nm.innerText=m.n.replace(/^\d+\.\s*/,"");const bt=document.createElement("button");bt.className="bCmp"+(ja?" ok":"");bt.innerText=ja?"Equipar":"\uD83E\uDE99 "+m.pr;bt.onclick=()=>{if(drag)return;if(ja){sfx(600);mod=m;updCamUI();el("gTxt").innerText="Carro equipado: "+m.n;saveData();return}if(moedas>=m.pr){moedas-=m.pr;ownedMods.push(m.id);mod=m;updCamUI();updMoedas();sfx(700,1200,0.2);el("gTxt").innerText="Comprou "+m.n+"!";saveData();buildGar()}else{sfx(200,140,0.18,"sawtooth");el("gTxt").innerText="Precisa de "+m.pr+" moedas!"}};box.append(ic,nm,bt);el("cLoj").appendChild(box)});
 }
 let actx=null,mInt=null,step=0;
 const notas=[110,110,220,110,130.8,130.8,146.8,130.8,110,110,220,110,164.8,146.8,130.8,98];
@@ -423,7 +431,7 @@ function boomSfx(dur=0.4){
   const g=actx.createGain();g.gain.setValueAtTime(vol*0.4,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
   n.connect(f);f.connect(g);g.connect(actx.destination);n.start(t);
 }
-function showMenu(m){["mPlat","mMain","mDif","pCfg","pGar","pMis"].forEach(id=>el(id).classList.add("hide"));if(m)el(m).classList.remove("hide")}
+function showMenu(m){["mPlat","mMain","mDif","pCfg","pGar","pMis","pCod","pSav"].forEach(id=>el(id).classList.add("hide"));if(m)el(m).classList.remove("hide");el("saveHud").classList.toggle("hide",m!=="mMain")}
 function txtCtrl(){return isMob?"Use as <b>setas na tela</b> para desviar":"Use <b>A</b> e <b>D</b> para desviar"}
 function setAba(a){
   ["aCor","aCar","aLoj"].forEach(id=>el(id).classList.remove("on"));
@@ -440,6 +448,10 @@ el("bMis").onclick=()=>{sfx(520);renderMissoes();showMenu("pMis");el("tit").inne
 el("vMis").onclick=()=>{sfx(520);showMenu("mMain");el("tit").innerText="carbot.IA";el("sub").innerHTML=txtCtrl()};
 el("bCfg").onclick=()=>{sfx(520);showMenu("pCfg");el("sub").innerHTML="<b>Configura\u00E7\u00F5es</b>"};
 el("vCfg").onclick=()=>{sfx(520);showMenu("mMain");el("sub").innerHTML=txtCtrl()};
+el("bCod").onclick=()=>{sfx(520);el("inCod").value="";el("codMsg").innerText="";showMenu("pCod");el("tit").innerText="C\u00D3DIGOS";el("sub").innerHTML="Digite um c\u00F3digo promocional ou secreto"};
+el("vCod").onclick=()=>{sfx(520);showMenu("mMain");el("tit").innerText="carbot.IA";el("sub").innerHTML=txtCtrl()};
+el("bSavMenu").onclick=()=>{sfx(520);delMode=false;renderSlots();showMenu("pSav");el("tit").innerText="SAVE MENU";el("sub").innerHTML="Gerencie seus 3 slots de progresso"};
+el("vSav").onclick=()=>{sfx(520);delMode=false;showMenu("mMain");el("tit").innerText="carbot.IA";el("sub").innerHTML=txtCtrl()};
 el("bGar").onclick=()=>{sfx(520);inGar=true;setAba("Cor");updCamUI();buildGar();showMenu("pGar");el("tit").innerText="GARAGEM";el("sub").innerHTML="Personalize as 3 camadas de cor ou compre itens"};
 el("vGar").onclick=()=>{sfx(520);inGar=false;saveData();showMenu("mMain");el("tit").innerText="carbot.IA";el("sub").innerHTML=txtCtrl()};
 el("aCor").onclick=()=>{sfx(520);setAba("Cor");updCamUI()};
@@ -453,6 +465,28 @@ el("bTem").onclick=()=>{sfx(520);tema=temas[(temas.indexOf(tema)+1)%temas.length
 el("bBst").onclick=()=>{sfx(520);bstOn=!bstOn;el("bBst").innerText=bstOn?"Boosts: SIM":"Boosts: N\u00C3O";el("bBst").classList.toggle("off",!bstOn);if(!bstOn)itens=[]};
 el("sBri").oninput=e=>{const v=+e.target.value;el("vBri").innerText=v+"%";el("box").style.filter="brightness("+(0.25+(v/100)*1.5)+")"};
 el("sSom").oninput=e=>{const v=+e.target.value;el("vSom").innerText=v+"%";vol=v/100;initAud()};
+el("bResCod").onclick=()=>{
+  const c=el("inCod").value.trim().toLowerCase(),msg=el("codMsg");
+  if(!c){msg.style.color="#fffa65";msg.innerText="Digite um c\u00F3digo primeiro!";return}
+  if(c==="admhaveall67dc"){
+    ownedMods=mods.map(m=>m.id);
+    ownedCols=coresLoja.map(x=>x.id);
+    moedas=Math.max(moedas,9999);
+    mod=mods.find(m=>m.id==="ban");
+    cor=cores[4][0];car.cor=cor.p;
+    updMoedas();updCamUI();saveData();buildGar();
+    sfx(850,1400,0.25);msg.style.color="#2ed573";msg.innerText="ADMIN ATIVADO: Tudo + Banana Car!";
+    return;
+  }
+  if(c===["thegame","hasposted"].join("")){
+    if(usedCodes.includes("tghp")){sfx(220);msg.style.color="#ffa502";msg.innerText="C\u00F3digo j\u00E1 resgatado neste slot!";return}
+    usedCodes.push("tghp");moedas+=40;updMoedas();saveData();
+    sfx(750,1300,0.2);msg.style.color="#2ed573";msg.innerText="+40 Moedas resgatadas!";
+    return;
+  }
+  sfx(220);msg.style.color="#ff4757";msg.innerText="C\u00F3digo inv\u00E1lido!";
+};
+
 const nivs={
   facil:{v:4.5,l:4,sp:0.015,d:210,inc:0.25,bst:0.005,sw:0,trk:0},
   medio:{v:7,l:4.5,sp:0.035,d:140,inc:0.4,bst:0.005,sw:0,trk:0},
@@ -462,7 +496,6 @@ const nivs={
 };
 let dif=nivs.medio,vel=7,spCur=0.035,dCur=140,bstCur=0.005,inims=[],parts=[],cen=[],itens=[],moedasPista=[];
 const cInim=["#ff4757","#ffa502","#2ed573","#a55eea","#ff6b81"],cPred=["#2c3e50","#34495e","#222f3e","#3d3d3d"],keys={a:false,d:false};
-
 function bindTouch(b,k){
   const on=e=>{e.preventDefault();keys[k]=true},off=e=>{e.preventDefault();keys[k]=false};
   b.addEventListener("touchstart",on,{passive:false});b.addEventListener("touchend",off);b.addEventListener("touchcancel",off);
@@ -473,8 +506,9 @@ bindTouch(el("mEsq"),"a");bindTouch(el("mDir"),"d");
 el("moRep").onclick=()=>start(nNome);
 el("moDif").onclick=()=>{sfx(520);st="ini";inGar=false;el("mobOver").classList.add("hide");showMenu("mDif");el("tit").innerText="carbot.IA";el("sub").innerHTML="Escolha a <b>dificuldade</b>:";el("ui").classList.remove("hide")};
 el("moIni").onclick=()=>{sfx(520);st="ini";inGar=false;el("mobOver").classList.add("hide");showMenu("mMain");el("tit").innerText="carbot.IA";el("sub").innerHTML=txtCtrl();el("ui").classList.remove("hide")};
+
 function start(n){
-  sfx(520);nNome=n;dif=nivs[n];el("ui").classList.add("hide");el("mobOver").classList.add("hide");
+  sfx(520);nNome=n;dif=nivs[n];el("ui").classList.add("hide");el("mobOver").classList.add("hide");el("saveHud").classList.add("hide");
   keys.a=false;keys.d=false;
   if(isMob)el("mobCtrl").classList.remove("hide");else el("mobCtrl").classList.add("hide");
   window.focus();cv.focus();
@@ -574,30 +608,15 @@ function drawVitrine(cx,cy){
     ctx.fillStyle=c2.p;ctx.fillRect(cx-70,cy+24,140,9);
     ctx.fillStyle="#fff";ctx.fillRect(cx-54,cy+4,18,10);ctx.fillRect(cx+36,cy+4,18,10);return;
   }
-  if(id==="prx"){
+  if(id==="prx"||id==="evo"){
     ctx.fillStyle="#111";ctx.fillRect(cx-92,cy+10,26,40);ctx.fillRect(cx+66,cy+10,26,40);
     ctx.fillStyle=c2.p;ctx.fillRect(cx-82,cy-44,164,9);ctx.fillRect(cx-64,cy-35,8,18);ctx.fillRect(cx+56,cy-35,8,18);
     ctx.fillStyle=c1.t;ctx.beginPath();ctx.moveTo(cx-30,cy-22);ctx.lineTo(cx+30,cy-22);ctx.lineTo(cx+54,cy+6);ctx.lineTo(cx-54,cy+6);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#00d2d3";ctx.beginPath();ctx.moveTo(cx-22,cy-16);ctx.lineTo(cx+22,cy-16);ctx.lineTo(cx+38,cy+3);ctx.lineTo(cx-38,cy+3);ctx.closePath();ctx.fill();
+    ctx.fillStyle=id==="prx"?"#00d2d3":"#0b1016";ctx.beginPath();ctx.moveTo(cx-22,cy-16);ctx.lineTo(cx+22,cy-16);ctx.lineTo(cx+38,cy+3);ctx.lineTo(cx-38,cy+3);ctx.closePath();ctx.fill();
     ctx.fillStyle=c1.p;ctx.beginPath();ctx.moveTo(cx-74,cy+6);ctx.lineTo(cx+74,cy+6);ctx.lineTo(cx+86,cy+36);ctx.lineTo(cx-86,cy+36);ctx.closePath();ctx.fill();
     ctx.fillStyle=c3.p;ctx.beginPath();ctx.moveTo(cx-26,cy+6);ctx.lineTo(cx+26,cy+6);ctx.lineTo(cx+36,cy+36);ctx.lineTo(cx-36,cy+36);ctx.closePath();ctx.fill();
     ctx.fillStyle=c2.p;ctx.fillRect(cx-88,cy+34,176,7);
     ctx.fillStyle="#fff";ctx.shadowColor="#00d2d3";ctx.shadowBlur=16;ctx.fillRect(cx-74,cy+17,22,7);ctx.fillRect(cx+52,cy+17,22,7);ctx.shadowBlur=0;return;
-  }
-  if(id==="evo"){
-    ctx.fillStyle="#111";ctx.fillRect(cx-92,cy+12,26,38);ctx.fillRect(cx+66,cy+12,26,38);
-    ctx.fillStyle=c2.p;ctx.fillRect(cx-78,cy-42,156,10);ctx.fillRect(cx-78,cy-46,7,18);ctx.fillRect(cx+71,cy-46,7,18);
-    ctx.fillStyle=c1.a;ctx.fillRect(cx-54,cy-32,8,16);ctx.fillRect(cx+46,cy-32,8,16);
-    ctx.fillStyle=c2.p;ctx.fillRect(cx-3,cy-40,6,22);
-    ctx.fillStyle=c1.t;ctx.beginPath();ctx.moveTo(cx-26,cy-24);ctx.lineTo(cx+26,cy-24);ctx.lineTo(cx+52,cy+6);ctx.lineTo(cx-52,cy+6);ctx.closePath();ctx.fill();
-    ctx.fillStyle="#0b1016";ctx.beginPath();ctx.moveTo(cx-19,cy-18);ctx.lineTo(cx+19,cy-18);ctx.lineTo(cx+36,cy+3);ctx.lineTo(cx-36,cy+3);ctx.closePath();ctx.fill();
-    ctx.fillStyle=c1.p;ctx.beginPath();ctx.moveTo(cx-72,cy+6);ctx.lineTo(cx+72,cy+6);ctx.lineTo(cx+84,cy+36);ctx.lineTo(cx-84,cy+36);ctx.closePath();ctx.fill();
-    ctx.fillStyle=c3.p;ctx.beginPath();ctx.moveTo(cx-22,cy+10);ctx.lineTo(cx+22,cy+10);ctx.lineTo(cx+30,cy+36);ctx.lineTo(cx-30,cy+36);ctx.closePath();ctx.fill();
-    ctx.fillStyle=c2.p;ctx.fillRect(cx-86,cy+35,172,6);
-    ctx.fillStyle="#fff";ctx.shadowColor="#00d2d3";ctx.shadowBlur=18;
-    ctx.fillRect(cx-74,cy+16,9,5);ctx.fillRect(cx-62,cy+16,9,5);ctx.fillRect(cx-74,cy+23,9,5);ctx.fillRect(cx-62,cy+23,9,5);
-    ctx.fillRect(cx+53,cy+16,9,5);ctx.fillRect(cx+65,cy+16,9,5);ctx.fillRect(cx+53,cy+23,9,5);ctx.fillRect(cx+65,cy+23,9,5);
-    ctx.shadowBlur=0;return;
   }
   ctx.fillStyle="#111";ctx.fillRect(cx-80,cy+12,25,36);ctx.fillRect(cx+55,cy+12,25,36);
   if(id==="esp"||id==="sup"){ctx.fillStyle=c2.p;ctx.fillRect(cx-66,cy-34,132,8);ctx.fillRect(cx-50,cy-26,8,13);ctx.fillRect(cx+42,cy-26,8,13)}
@@ -614,7 +633,6 @@ function drawVitrine(cx,cy){
   ctx.fillStyle="#111";ctx.fillRect(cx-40,cy+26,80,13);ctx.fillStyle=c2.p;ctx.fillRect(cx-72,cy+36,144,5);
   ctx.fillStyle="#fff";ctx.shadowColor=c1.p;ctx.shadowBlur=16;ctx.fillRect(cx-64,cy+19,20,8);ctx.fillRect(cx+44,cy+19,20,8);ctx.shadowBlur=0;
 }
-
 function drawInit(){
   const c1=resolvePal(cor);
   if(inGar){
@@ -633,6 +651,7 @@ function drawInit(){
   }
   pulso+=0.25;drawVitrine(220,(inGar?195:225)+Math.sin(pulso)*1.2);
 }
+
 function drawCar(o,pl){
   const m=pl?mod.id:(o.trk?"trk":"esp"),h=o.h||70;
   const c1=pl?resolvePal(cor):{p:o.cor,t:o.cor,a:"#111"},c2=pl?resolvePal(cor2):{p:"#111"},c3=pl?resolvePal(cor3):{p:"#fff"};
@@ -716,6 +735,7 @@ function drawCar(o,pl){
   if(pl&&tEsc>0){ctx.strokeStyle="rgba(116,185,255,.9)";ctx.lineWidth=3;ctx.fillStyle="rgba(9,132,227,.22)";ctx.beginPath();ctx.ellipse(o.x+20,o.y+35,32,46,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
   if(pl&&o.ang)ctx.restore();
 }
+
 function update(dt){
   rgbH=(rgbH+dt*0.18)%360;
   if(flashT>0)flashT=Math.max(0,flashT-dt);
@@ -802,6 +822,7 @@ function update(dt){
     if(in_.y>520)inims.splice(i,1);
   }
 }
+
 function drawClima(){
   if(tema==="sol")return;
   if(tema==="porsol"){
@@ -891,7 +912,8 @@ function draw(){
     if(tEsc>0){
       const sE=(tEsc/1000).toFixed(1)+"s";
       ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillRect(78,yh,146,20);
-      ctx.fillStyle="#0984e3";ctx.fillRect(80,yh+2,(tEsc/7000)*142,16);
+      ctx.fillStyle
+";ctx.fillRect(80,yh+2,(tEsc/7000)*142,16);
       ctx.fillStyle="#fff";ctx.font="bold 12px Arial";ctx.textAlign="left";ctx.fillText("\uD83D\uDEE1 ESCUDO",84,yh+14);
       ctx.textAlign="right";ctx.fillText(sE,219,yh+14);
     }
@@ -901,54 +923,6 @@ function draw(){
     if(!isMob){ctx.fillStyle="#fff";ctx.font="17px Arial";ctx.fillText("ESPA\u00C7O: Jogar de novo",220,265);ctx.fillStyle="#ccc";ctx.font="15px Arial";ctx.fillText("M: Mudar dificuldade",220,298);ctx.fillText("I: Tela inicial",220,325)}
   }
 }
-
-function gerarCodigoSave(){
-  return "CB4-"+btoa(JSON.stringify({r:rec,m:moedas,c:cor.n,c2:cor2.n,c3:cor3.n,v:mod.id,om:ownedMods,oc:ownedCols,t:tema,ms:misData}));
-}
-function aplicarCodigoSave(txt){
-  if(!txt)return false;
-  let s=txt.trim();
-  const isAdm=s.endsWith("admhaveall67dc");
-  if(isAdm)s=s.slice(0,-14).trim();
-  if(s.length>0){
-    if(!s.startsWith("CB4-")&&!s.startsWith("CB3-"))return false;
-    try{
-      const d=JSON.parse(atob(s.slice(4)));
-      if(d.r)rec={facil:+d.r.facil||0,medio:+d.r.medio||0,dificil:+d.r.dificil||0,extremo:+d.r.extremo||0,prog:+d.r.prog||0};
-      if(typeof d.m==="number")moedas=d.m;
-      if(Array.isArray(d.om))ownedMods=[...new Set(["esp","f1","mus","sup","pic",...d.om])];
-      if(Array.isArray(d.oc))ownedCols=d.oc;
-      if(d.c){const ach=todasCores().find(c=>c.n===d.c);if(ach){cor=ach;car.cor=ach.p}}
-      if(d.c2){const ach2=todasCores().find(c=>c.n===d.c2);if(ach2)cor2=ach2}
-      if(d.c3){const ach3=todasCores().find(c=>c.n===d.c3);if(ach3)cor3=ach3}
-      if(d.v){const mAch=mods.find(m=>m.id===d.v);if(mAch)mod=mAch}
-      if(d.t&&temas.includes(d.t)){tema=d.t;el("bTem").innerText=temaNomes[tema]}
-      if(d.ms)misData=d.ms;
-    }catch(e){if(!isAdm)return false}
-  }
-  if(isAdm){
-    ownedMods=mods.map(m=>m.id);
-    ownedCols=coresLoja.map(c=>c.id);
-    moedas=Math.max(moedas,9999);
-    mod=mods.find(m=>m.id==="ban");
-    cor=cores[4][0];car.cor=cor.p;
-  }
-  checkMissoes();
-  el("rF").innerText=rec.facil;el("rM").innerText=rec.medio;el("rD").innerText=rec.dificil;el("rE").innerText=rec.extremo;el("rP").innerText=rec.prog;
-  updMoedas();updCamUI();saveData();buildGar();return true;
-}
-el("bCop").onclick=()=>{
-  sfx(600);const cod=gerarCodigoSave();
-  if(navigator.clipboard)navigator.clipboard.writeText(cod).catch(()=>{});
-  prompt("Copie o seu c\u00F3digo de save (com recordes, moedas, 3 camadas de cor, compras, tema e miss\u00F5es):",cod);
-};
-el("bCar").onclick=()=>{
-  sfx(600);const ent=prompt("Cole aqui o seu c\u00F3digo de save:");
-  if(ent!==null){
-    if(aplicarCodigoSave(ent)){sfx(800);el("sub").innerHTML=ent.trim().endsWith("admhaveall67dc")?"<b>MODO ADMIN: Tudo + Banana Car desbloqueados!</b>":"<b>Progresso e miss\u00F5es carregados!</b>"}
-    else{sfx(220);el("sub").innerHTML="<b>C\u00F3digo inv\u00E1lido!</b> Confira se copiou tudo."}
-  }
-};
 
 function loop(t){const dt=t-lastT;lastT=t;update(dt);draw();requestAnimationFrame(loop)}
 loadData();buildGar();requestAnimationFrame(loop);
