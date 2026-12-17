@@ -720,7 +720,6 @@ function drawCar(o,pl){
   }
   if(pl&&tEsc>0){ctx.strokeStyle="rgba(116,185,255,.9)";ctx.lineWidth=3;ctx.fillStyle="rgba(9,132,227,.22)";ctx.beginPath();ctx.ellipse(o.x+20,o.y+35,32,46,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
   if(pl&&o.ang)ctx.restore();
-}
 function update(dt){
   rgbH=(rgbH+dt*0.18)%360;
   if(flashT>0)flashT=Math.max(0,flashT-dt);
@@ -807,7 +806,6 @@ function update(dt){
     if(in_.y>520)inims.splice(i,1);
   }
 }
-
 function drawClima(){
   if(tema==="sol")return;
   if(tema==="porsol"){
@@ -907,7 +905,6 @@ function draw(){
     if(!isMob){ctx.fillStyle="#fff";ctx.font="17px Arial";ctx.fillText("ESPA\u00C7O: Jogar de novo",220,265);ctx.fillStyle="#ccc";ctx.font="15px Arial";ctx.fillText("M: Mudar dificuldade",220,298);ctx.fillText("I: Tela inicial",220,325)}
   }
 }
-
 function gerarCodigoSave(){
   return "CB4-"+btoa(JSON.stringify({r:rec,m:moedas,c:cor.n,c2:cor2.n,c3:cor3.n,v:mod.id,om:ownedMods,oc:ownedCols,t:tema,ms:misData}));
 }
